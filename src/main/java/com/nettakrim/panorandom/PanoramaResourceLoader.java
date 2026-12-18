@@ -23,19 +23,6 @@ public class PanoramaResourceLoader extends SimplePreparableReloadListener<Map<S
     @Override
     protected @NonNull Map<String,List<Image>> prepare(@NonNull ResourceManager manager, @NonNull ProfilerFiller profiler) {
         try {
-            Image defaultOverlay = null;
-
-            try {
-                Optional<Resource> vanillaOverlay = Minecraft.getInstance().getVanillaPackResources().asResourceManager().getResource(Identifier.fromNamespaceAndPath("minecraft", resourceLocation + "/panorama_overlay.png"));
-                if (vanillaOverlay.isPresent()) {
-                    try (InputStream inputStream = vanillaOverlay.get().open()) {
-                        defaultOverlay = new Image(inputStream.readAllBytes());
-                    }
-                }
-            } catch (IOException error) {
-                PanorandomClient.LOGGER.warn("Failed to load vanilla overlay: ", error);
-            }
-
             // pack, path, namespace, images
             HashMap<String, HashMap<String, HashMap<String, List<IndexedImage>>>> panoramas = new HashMap<>();
 
@@ -140,6 +127,7 @@ public class PanoramaResourceLoader extends SimplePreparableReloadListener<Map<S
         }
         PanorandomClient.PANORAMAS.clear();
         PanorandomClient.ENABLED.clear();
+        PanorandomClient.OVERLAYS.clear();
     }
 
     @Override
@@ -157,9 +145,10 @@ public class PanoramaResourceLoader extends SimplePreparableReloadListener<Map<S
                 textureManager.getTexture(identifier);
 
                 Identifier overlayId = identifier.withSuffix("_overlay");
-                if (resources.size() == 7 && resources.get(6) != null) {
+                if (resources.size() == 7) {
                     PanorandomClient.LOGGER.info("registering overlay texture {}", overlayId);
                     textureManager.registerProvider(overlayId, new ExternalTextureProvider(TextureResources.from2dImage(overlayId::toString, resources.get(6).toNativeImage())));
+                    PanorandomClient.OVERLAYS.add(overlayId);
                 }
                 PanorandomClient.PANORAMAS.add(identifier);
             }

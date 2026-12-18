@@ -1,13 +1,14 @@
 {
-    "required": true,
-    "package": "com.nettakrim.panorandom.mixin",
-    "compatibilityLevel": "JAVA_21",
-    "injectors": {
-        "defaultRequire": 1
-    },
-    "client": [
-      "GuiRendererMixin",
-        "ScreenMixin",
-        "TitleScreenMixin"
-    ]
+  "required": true,
+  "package": "com.nettakrim.panorandom.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "GuiRendererMixin",
+    "PanoramaMixin",
+    "ScreenMixin",
+    "TitleScreenMixin"
+  ]
 }

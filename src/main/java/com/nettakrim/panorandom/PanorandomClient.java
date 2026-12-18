@@ -23,7 +23,9 @@ public class PanorandomClient implements ClientModInitializer {
 	public static final List<Identifier> PANORAMAS = new ArrayList<>();
 	public static final List<Identifier> ENABLED = new ArrayList<>();
 	public static final Set<Identifier> DISABLED = new HashSet<>();
+	public static final Set<Identifier> OVERLAYS = new HashSet<>();
 	public static Identifier activePanorama;
+	public static Identifier activeOverlay;
 
 	public static int rerollMode = 0;
 	public static final String[] modes = new String[] {"on_title_screen", "on_screen_change", "on_reload"};
@@ -62,8 +64,14 @@ public class PanorandomClient implements ClientModInitializer {
         PanorandomClient.LOGGER.info("setting panorama to: {}", identifier);
 		if (identifier == null) {
 			cubeMapRenderer = null;
+			activeOverlay = null;
 		} else {
 			cubeMapRenderer = new CubeMap(identifier);
+			activeOverlay = identifier.withSuffix("_overlay");
+			if (!OVERLAYS.contains(activeOverlay)) {
+				// null would be the topmost resourcepacks overlay, but we want the vanilla one
+				activeOverlay = Identifier.fromNamespaceAndPath(MOD_ID, "vanilla//panorama_overlay");
+			}
 		}
 		activePanorama = identifier;
 	}
