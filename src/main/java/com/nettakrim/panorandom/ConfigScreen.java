@@ -21,7 +21,7 @@ public class ConfigScreen extends OptionsSubScreen {
             List<AbstractWidget> widgets = new ArrayList<>();
 
             widgets.add(Button.builder(translate(PanorandomClient.modes[PanorandomClient.rerollMode]), button -> button.setMessage(translate(PanorandomClient.cycleRerollMode()))).build());
-            widgets.add(Button.builder(translate("random"), button -> PanorandomClient.randomisePanorama()).build());
+            widgets.add(Button.builder(translate("random"), _ -> PanorandomClient.randomisePanorama()).build());
 
             for (Identifier identifier : PanorandomClient.PANORAMAS) {
                 addPanoramaButton(widgets, identifier);
@@ -35,7 +35,7 @@ public class ConfigScreen extends OptionsSubScreen {
         String name = identifier.toString().substring(PanorandomClient.MOD_ID.length()+1);
         boolean enabled = !PanorandomClient.DISABLED.contains(identifier);
 
-        AbstractWidget panoramaButton = Button.builder(Component.literal(name), button -> PanorandomClient.setPanorama(identifier)).build();
+        AbstractWidget panoramaButton = Button.builder(Component.literal(name.replace("//",":")), _ -> PanorandomClient.setPanorama(identifier)).build();
         panoramaButton.active = enabled;
         widgets.add(panoramaButton);
 

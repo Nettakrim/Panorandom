@@ -8,7 +8,6 @@
     "client": [
       "GuiRendererMixin",
         "ScreenMixin",
-        "TextureManagerInvoker",
         "TitleScreenMixin"
     ]
 }
