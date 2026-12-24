@@ -147,7 +147,7 @@ public class PanoramaResourceLoader extends SimplePreparableReloadListener<Map<S
                 Identifier overlayId = identifier.withSuffix("_overlay");
                 if (resources.size() == 7) {
                     PanorandomClient.LOGGER.info("registering overlay texture {}", overlayId);
-                    textureManager.registerProvider(overlayId, new ExternalTextureProvider(TextureResources.from2dImage(overlayId::toString, resources.get(6).toNativeImage())));
+                    textureManager.registerProvider(overlayId, new NativeImageTextureProvider(resources.get(6).toNativeImage()));
                     PanorandomClient.OVERLAYS.add(overlayId);
                 }
                 PanorandomClient.PANORAMAS.add(identifier);
